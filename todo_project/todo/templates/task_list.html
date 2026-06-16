@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To Do App</title>
+</head>
+<body>
+<h1>My Tasks</h1>
+<a href="{% url 'add_task' %}">Add Task</a>
+<hr>
+{% for task in tasks %}
+    <div>
+        <h3>{{ task.title }}</h3>
+        <p>{{ task.description }}</p>
+        <p>
+            Status:
+            {% if task.completed %}
+                Completed
+            {% else %}
+                Pending
+            {% endif %}
+        </p>
+        <p>{{task.created_at}}</p>
+        <a href="{% url 'edit_task' task.id %}">Edit</a>
+        <a href="{% url 'delete_task' task.id %}">
+            Delete
+        </a>
+        <hr>
+    </div>
+{% empty %}
+    <p>No tasks available.</p>
+{% endfor %}
+
+</body>
+</html>
